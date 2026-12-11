@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specialist Maths 1&amp;2 summer planner</title>
+<meta name="claude:search" content="A 63-day self-study planner for VCE Specialist Mathematics Units 1 and 2, laid out like a maths exercise book on grid paper. Pick a start date, open any day to read a short concept summary and worked examples, then tick off practice questions with hidden step-by-step solutions. Questions you get wrong are flagged into the weekly consolidation day, and progress bars track each chapter. Also known as a study timetable, revision schedule or homework tracker.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Zilla+Slab:wght@600;700&display=swap">
+<style>
+/* VOICE: calm, studious, encouraging; a tool used daily for nine weeks.
+   IDEA: a maths exercise book: grid-paper ground, ruled red margin on each day's page, ink-blue writing.
+   PICTURE: the open day page itself, with the nine-week strip of cards above it as the book's tabs.
+   COLOUR and TYPE: paper white, ink blue #1f3a8a, margin red #d8402f, highlighter yellow for flags; Zilla Slab headings, Source Sans 3 text.
+   LAYOUT: header with date and progress, week tabs, day chips, then one wide page; stacks on phones. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f7f8fb,#0e1428);--paper:light-dark(#ffffff,#151d38);--grid:light-dark(#e6ebf5,#1d2747);
+ --ink:light-dark(#1a2340,#e7ebf7);--soft:light-dark(#5a6482,#a4adc8);--blue:light-dark(#1f3a8a,#8fb0ff);
+ --red:light-dark(#d8402f,#ff7a68);--yel:light-dark(#fff3a6,#5a4c00);--ok:light-dark(#1d7a46,#6fd69c);
+ --line:light-dark(#d7ddeb,#2a355c);--chip:light-dark(#eef2fb,#1c2650)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;line-height:1.1;margin:0;text-wrap:balance;color:var(--blue)}
+h1{font-size:clamp(28px,4.4vw,44px)}h2{font-size:26px}h3{font-size:19px}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(16px,3vw,36px) max(4vw,14px)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--blue);background:var(--paper);color:var(--blue);font-weight:600;cursor:pointer}
+button.pri{background:var(--blue);color:var(--paper)}
+button:focus-visible,input:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--red);outline-offset:2px}
+input[type=date]{min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper)}
+header{display:grid;gap:18px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ctl label{font-weight:600}
+.bar{height:12px;border-radius:6px;background:var(--chip);overflow:hidden}.bar>i{display:block;height:100%;background:var(--ok);transition:width .4s}
+@media (prefers-reduced-motion:reduce){.bar>i{transition:none}}
+.overall{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;font-weight:600}
+.note{font-size:14px;color:var(--soft);max-width:80ch}
+.list{margin:22px 0 14px;display:grid;gap:22px}
+.wkh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:8px}
+.wkh span{font-size:14px;color:var(--soft)}
+.wkblk>.bar{height:8px;margin-bottom:10px}
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px}
+.day{display:grid;gap:2px;padding:12px 14px;border-radius:12px;background:var(--paper);border:1.5px solid var(--line);color:var(--ink);text-decoration:none;min-height:44px}
+.day:hover{border-color:var(--blue)}
+.day b{font-family:"Zilla Slab",serif;font-size:18px;color:var(--blue)}
+.day .t{font-size:13px;font-weight:700}
+.day small{color:var(--soft);font-size:13px}
+.day[aria-current=date]{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
+.dnav{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-bottom:16px}
+.dnav.bot{margin:24px 0 0}
+.dnav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--blue);color:var(--blue);font-weight:600;text-decoration:none}
+.dnav a.back{background:var(--blue);color:var(--paper)}
+.dnav span{display:flex;gap:8px}
+.list[hidden],.page[hidden],#chblock[hidden]{display:none}
+.sol pre,.ex pre{white-space:pre-wrap;overflow-wrap:anywhere}
+body.dayview header,body.dayview footer{display:none}body.dayview .page{margin-top:0}
+.qbox{scroll-margin-top:12px}
+.t-learn{color:var(--blue)}.t-review{color:var(--red)}.t-consol,.t-revise,.t-exam{color:var(--ok)}
+.page{position:relative;margin-top:14px;background:var(--paper);border-radius:14px;border:1px solid var(--line);
+ padding:clamp(18px,3vw,34px) clamp(16px,3vw,34px) clamp(18px,3vw,34px) clamp(30px,5vw,64px);box-shadow:0 10px 30px -18px #1f3a8a55}
+.page::before{content:"";position:absolute;top:0;bottom:0;left:clamp(18px,3.2vw,44px);border-left:2px solid var(--red);opacity:.55}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--soft);font-size:15px;margin:8px 0 12px}
+.meta b{color:var(--ink)}
+.focus{font-size:18px;margin:0 0 18px;max-width:70ch}
+.block{margin:22px 0}
+.sum ul{padding-left:20px}.sum li{margin:6px 0}
+.ex{border-left:3px solid var(--blue);padding:4px 0 4px 14px;margin:12px 0}
+.q{border-top:1px solid var(--line);padding:18px 0}
+.qh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.qh .n{font-family:"Zilla Slab",serif;font-size:20px;color:var(--blue);margin-right:6px}
+.tag{font-size:13px;padding:2px 8px;border-radius:999px;background:var(--chip);white-space:nowrap}
+.tag.cas{background:var(--blue);color:var(--paper)}.tag.tf{border:1px solid var(--blue);background:transparent}
+.parts{margin:8px 0 0;padding-left:0;list-style:none;counter-reset:p}
+.parts li{counter-increment:p;padding-left:30px;position:relative;margin:6px 0}
+.parts li::before{content:counter(p,lower-alpha);position:absolute;left:4px;font-weight:700;color:var(--blue)}
+.opts li::before{content:counter(p,upper-alpha)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.chk{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);cursor:pointer;font-weight:600}
+.chk input{width:20px;height:20px;accent-color:var(--ok)}
+.chk.wr input{accent-color:var(--red)}
+.q.flag{background:linear-gradient(90deg,var(--yel),transparent 70%)}
+.sol{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--chip);overflow-x:auto}
+.sol[hidden]{display:none}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.refs{margin-top:18px;font-size:15px;color:var(--soft)}
+.empty{padding:16px;border:1.5px dashed var(--line);border-radius:12px;color:var(--soft)}
+.chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px 24px;margin-top:12px}
+.chs div{display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:4px 10px;font-size:14px;align-items:center}
+.chs .bar{grid-column:1/-1;height:8px}
+.chs span:nth-child(2){text-align:right;color:var(--soft)}
+details.io{margin-top:12px}details.io textarea{width:100%;min-height:110px;margin:8px 0;padding:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper)}
+.msg{font-size:14px;color:var(--red);min-height:1em}
+footer{margin:30px 0 10px}
+@media(max-width:600px){.overall{grid-template-columns:minmax(0,1fr) auto}.overall .bar{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <h1>Specialist Maths Units 1&amp;2 in 63 days</h1>
+ <div class="ctl">
+  <label for="start">Start date</label><input type="date" id="start">
+  <button class="pri" id="today">Today</button>
+  <button id="exp">Export progress</button>
+  <label class="chk" style="font-weight:600">Import progress<input type="file" id="imp" accept="application/json,.json" style="width:1px;opacity:0;position:absolute"></label>
+ </div>
+ <div class="overall"><span>Overall</span><div class="bar"><i id="ob"></i></div><span id="ot"></span></div>
+ <p class="msg" id="msg" role="status"></p>
+ <details class="io" id="io" hidden><summary>Progress file</summary>
+  <textarea id="iotext" aria-label="Progress JSON"></textarea>
+  <div class="ctl"><button id="copy">Copy</button><button id="load">Load pasted progress</button></div>
+ </details>
+</header>
+
+<main class="list" id="list" aria-label="All days"></main>
+<main class="page" id="page" hidden></main>
+
+<section class="block" id="chblock">
+ <h3>Progress by chapter</h3>
+ <div class="chs" id="chs"></div>
+</section>
+<footer class="note" id="notes"></footer>
+</div>
+
+<script>
+/* ===== DATA: all plan content (days -> questions -> solution). Rendering code is below. ===== */
+/*DATA*/
+</script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const KEY='sm12-planner-v1';
+let S={start:'',done:{},wrong:{},redo:{}};
+let canStore=true;
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){canStore=false}
+const save=()=>{if(!canStore)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canStore=false;note()}};
+const note=()=>{$('#msg').textContent=canStore?'':'Browser storage is unavailable here, so progress lives in memory only. Use Export progress before closing this page.'};
+const DAYS=DATA.days, CONS=DAYS.filter(d=>d.type==='consol').map(d=>d.d);
+const TYPE={learn:'New content',review:'Chapter review',consol:'Consolidation',revise:'Revision',exam:'Practice exam'};
+const KIND={drill:'Routine',worded:'Worded',mc:'Multiple choice',proof:'Proof',ext:'Extended response'};
+const qid=(d,i)=>'d'+d+'q'+(i+1);
+const qmin=q=>q.min||(q.kind==='drill'?4*Math.max(1,(q.parts||[]).length):q.kind==='mc'?4:10);
+const base={learn:20,review:10,consol:15,revise:10,exam:0};
+const dayMin=d=>d.qs.length?base[d.type]+d.qs.reduce((a,q)=>a+qmin(q),0):d.est;
+const parse=s=>{const[y,m,dd]=s.split('-').map(Number);return new Date(y,m-1,dd)};
+const dateOf=n=>{if(!S.start)return null;const t=parse(S.start);t.setDate(t.getDate()+n-1);return t};
+const fmt=t=>t?t.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}):'';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const label=d=>d.type==='learn'||d.type==='review'?'Ch '+d.ch+' · '+DATA.chapters[d.ch]:d.type==='revise'?'Chapters '+d.secs.join(', '):TYPE[d.type];
+let cur=1;
+
+function flaggedFor(c){ // flagged questions from days after the previous consolidation day and before day c
+  const prev=Math.max(0,...CONS.filter(x=>x<c));const out=[];
+  for(const d of DAYS){if(d.d<=prev||d.d>=c)continue;d.qs.forEach((q,i)=>{if(S.wrong[qid(d.d,i)])out.push([d,q,i])})}
+  return out;
+}
+function allQ(){const a=[];DAYS.forEach(d=>d.qs.forEach((q,i)=>a.push([d,qid(d.d,i)])));return a}
+
+function todayN(){if(!S.start)return 0;const t=new Date();t.setHours(0,0,0,0);return Math.round((t-parse(S.start))/864e5)+1}
+function renderList(){ // every day as its own link, grouped by week
+  const tn=todayN();
+  $('#list').innerHTML=Array.from({length:9},(_,i)=>{
+    const ds=DAYS.slice(i*7,i*7+7);const chs=[...new Set(ds.filter(d=>d.ch).map(d=>d.ch))];
+    const qs=ds.flatMap(d=>d.qs.map((q,j)=>qid(d.d,j)));const done=qs.filter(id=>S.done[id]).length;
+    const when=S.start?fmt(dateOf(i*7+1))+' to '+fmt(dateOf(i*7+7)):'Days '+(i*7+1)+' to '+(i*7+7);
+    const what=i===8?'Revision and practice exam':chs.map(c=>'Ch '+c+' '+DATA.chapters[c]).join(' · ');
+    return '<section class="wkblk"><div class="wkh"><h3>Week '+(i+1)+'</h3><span>'+esc(when)+'</span><span>'+esc(what)+'</span><span>'+done+'/'+qs.length+' done</span></div><div class="bar"><i style="width:'+(qs.length?100*done/qs.length:0)+'%"></i></div><div class="dl">'+
+      ds.map(d=>{const k=d.qs.filter((q,j)=>S.done[qid(d.d,j)]).length;
+        return '<a class="day" href="#day-'+d.d+'"'+(d.d===tn?' aria-current="date"':'')+'><b>Day '+d.d+(d.d===tn?' · today':'')+'</b><span class="t t-'+d.type+'">'+TYPE[d.type]+'</span><span>'+esc(label(d))+'</span><small>'+(S.start?esc(fmt(dateOf(d.d)))+' · ':'')+dayMin(d)+' min · '+k+'/'+d.qs.length+' done</small></a>'}).join('')+
+      '</div></section>'}).join('');
+}
+
+function qHTML(d,q,i,redoOf){
+  const id=redoOf||qid(d.d,i);
+  const parts=q.parts?'<ol class="parts">'+q.parts.map(p=>'<li>'+p+'</li>').join('')+'</ol>':'';
+  const opts=q.opts?'<ol class="parts opts">'+q.opts.map(p=>'<li>'+p+'</li>').join('')+'</ol>':'';
+  const ctl=redoOf?'<label class="chk"><input type="checkbox" data-k="redo" data-id="'+id+'"'+(S.redo[id]?' checked':'')+'> Redone</label>'
+   :'<label class="chk"><input type="checkbox" data-k="done" data-id="'+id+'"'+(S.done[id]?' checked':'')+'> Done</label><label class="chk wr"><input type="checkbox" data-k="wrong" data-id="'+id+'"'+(S.wrong[id]?' checked':'')+'> Got wrong / redo</label>';
+  const num=redoOf?'Day '+d.d+' Q'+(i+1):'Q'+(i+1);
+  return '<article class="q'+(!redoOf&&S.wrong[id]?' flag':'')+'"><div class="qh"><span class="n">'+num+'</span><span class="tag">'+esc(q.sec)+'</span><span class="tag">'+KIND[q.kind]+'</span><span class="tag '+(q.tech==='CAS'?'cas':'tf')+'">'+(q.tech==='CAS'?'CAS-active':'Technology-free')+'</span><span class="tag">'+qmin(q)+' min</span></div>'+
+   '<div>'+q.q+'</div>'+parts+opts+'<div class="acts">'+ctl+'<button data-sol="'+id+(redoOf?'r':'')+'" aria-expanded="false">Show answer</button></div><div class="sol" id="s-'+id+(redoOf?'r':'')+'" hidden>'+q.s+'</div></article>';
+}
+
+function dayQs(d){return (d.type==='consol'?flaggedFor(d.d).map(([dd,q,i])=>[dd,q,i,qid(dd.d,i)]):[]).concat(d.qs.map((q,i)=>[d,q,i]))}
+const link=(href,t,c)=>'<a'+(c?' class="'+c+'"':'')+' href="'+href+'">'+t+'</a>';
+const btn=(n,t,c)=>'<button'+(c?' class="'+c+'"':'')+' data-qn="'+n+'">'+t+'</button>';
+function qBox(d,qn){ // one question at a time; Previous/Next swap it in place
+  const qs=dayQs(d);if(!qs.length)return '<p class="empty">No questions for this day.</p>';
+  qn=Math.min(qs.length,Math.max(1,qn));const [dd,q,i,redo]=qs[qn-1];
+  return '<h3>Question '+qn+' of '+qs.length+'</h3>'+(redo?'<p class="meta">Flagged redo from Day '+dd.d+'</p>':'')+qHTML(dd,q,i,redo)+
+    '<nav class="dnav bot" aria-label="Question navigation"><span>'+(qn>1?btn(qn-1,'← Previous'):'')+'</span><span>'+(qn<qs.length?btn(qn+1,'Next →','pri'):link('#days','Finished: all days','back'))+'</span></nav>';
+}
+function renderDay(qn){ // the day screen: preview, then its questions one at a time
+  const d=DAYS[cur-1];
+  let h='<h2>Day '+d.d+(S.start?' · '+esc(fmt(dateOf(d.d))):'')+'</h2>';
+  h+='<div class="meta"><span class="t-'+d.type+'"><b>'+TYPE[d.type]+'</b></span><span>'+esc(label(d))+'</span>'+(d.type==='learn'?'<span>Sections '+d.secs.map(s=>esc(s+' '+DATA.sections[s])).join('; ')+'</span>':'')+'<span><b>'+dayMin(d)+' min</b> estimated</span></div>';
+  let pv='<section class="block sum"><h3>What this day covers</h3><p class="focus">'+d.focus+'</p>'+(d.summary||'')+'</section>';
+  if(d.examples.length)pv+='<section class="block"><h3>Worked examples</h3>'+d.examples.map((e,i)=>'<div class="ex"><p><b>Example '+(i+1)+'.</b> '+e.q+'</p>'+e.s+'</div>').join('')+'</section>';
+  if(d.refs)pv+='<p class="refs">Extra practice in book: '+esc(d.refs)+'</p>';
+  if(!(qn>1))h+='<div id="preview">'+pv+'</div>'; // the preview shows once, on arrival; moving between questions removes it
+  h+='<section class="block qbox" id="qbox">'+qBox(d,qn||1)+'</section>';
+  h+='<nav class="dnav bot" aria-label="Day navigation">'+link('#days','← All days','back')+'<span>'+(d.d>1?link('#day-'+(d.d-1),'← Day '+(d.d-1)):'')+(d.d<63?link('#day-'+(d.d+1),'Day '+(d.d+1)+' →'):'')+'</span></nav>';
+  $('#page').innerHTML=h;math($('#page'));
+  if(qn)$('#qbox').scrollIntoView({block:'start'});
+}
+const math=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})};
+
+function renderProgress(){
+  const a=allQ();const done=a.filter(([,id])=>S.done[id]).length;
+  $('#ob').style.width=(a.length?100*done/a.length:0)+'%';$('#ot').textContent=done+' / '+a.length+' questions';
+  const chs=Object.keys(DATA.chapters);
+  $('#chs').innerHTML=chs.map(c=>{const q=a.filter(([d])=>String(d.ch)===c);const k=q.filter(([,id])=>S.done[id]).length;
+    return '<div><span>Ch '+c+' '+esc(DATA.chapters[c])+'</span><span>'+(q.length?k+'/'+q.length:'later')+'</span><div class="bar"><i style="width:'+(q.length?100*k/q.length:0)+'%"></i></div></div>'}).join('')+
+   (()=>{const q=a.filter(([d])=>!d.ch);const k=q.filter(([,id])=>S.done[id]).length;return '<div><span>Consolidation and revision</span><span>'+k+'/'+q.length+'</span><div class="bar"><i style="width:'+(q.length?100*k/q.length:0)+'%"></i></div></div>'})();
+}
+
+function route(){
+  const m=location.hash.match(/^#day-(\d+)(?:-q(?:-(\d+))?)?$/);cur=m?Math.min(63,Math.max(1,+m[1])):0;
+  $('#list').hidden=!!cur;$('#page').hidden=!cur;$('#chblock').hidden=!!cur;document.body.classList.toggle('dayview',!!cur);
+  if(cur){scrollTo(0,0);renderDay(/-q/.test(location.hash)?Math.max(1,+m[2]||1):0)}else renderList();
+}
+const go=n=>{location.hash='#day-'+Math.min(63,Math.max(1,n))};
+function all(){renderProgress();route()}
+
+$('#page').addEventListener('click',e=>{const n=e.target.closest('[data-qn]');if(n){$('#preview')?.remove();$('#qbox').innerHTML=qBox(DAYS[cur-1],+n.dataset.qn);math($('#qbox'));$('#qbox').scrollIntoView({block:'start'});return}
+  const b=e.target.closest('[data-sol]');if(!b)return;const s=$('#s-'+b.dataset.sol);s.hidden=!s.hidden;b.textContent=s.hidden?'Show answer':'Hide answer';b.setAttribute('aria-expanded',String(!s.hidden))});
+$('#page').addEventListener('change',e=>{const c=e.target;if(!c.dataset.k)return;const m=S[c.dataset.k];if(c.checked)m[c.dataset.id]=1;else delete m[c.dataset.id];save();renderProgress();
+  const art=c.closest('.q');if(c.dataset.k==='wrong'&&art)art.classList.toggle('flag',c.checked)});
+$('#start').addEventListener('change',e=>{S.start=e.target.value;save();all()});
+$('#today').addEventListener('click',()=>{if(!S.start){$('#msg').textContent='Set a start date first.';$('#start').focus();return}
+  const n=todayN();
+  $('#msg').textContent=n<1?'Your plan starts on '+fmt(parse(S.start))+'. Showing Day 1.':n>63?'The plan has finished. Showing Day 63.':'';go(n)});
+let dl=null;try{window.claude?.use?.('downloads').then(x=>{dl=x}).catch(()=>{})}catch(e){}
+$('#exp').addEventListener('click',async()=>{const j=JSON.stringify(S,null,1);$('#io').hidden=false;$('#io').open=true;$('#iotext').value=j;
+  $('#msg').textContent='Progress text is below: copy it somewhere safe, or paste it back later with Load.';
+  if(dl){try{await dl.save({filename:'specialist-planner-progress.json',data:j});$('#msg').textContent='Progress file saved.'}catch(e){}}
+  else{const u=URL.createObjectURL(new Blob([j],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download='specialist-planner-progress.json';l.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}}); // plain website: normal file download
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#iotext').value);$('#msg').textContent='Copied.'}catch(e){$('#iotext').select();$('#msg').textContent='Select the text and copy it manually.'}});
+const load=txt=>{try{const o=JSON.parse(txt);if(typeof o!=='object'||!o)throw 0;S={start:typeof o.start==='string'?o.start:'',done:o.done||{},wrong:o.wrong||{},redo:o.redo||{}};save();$('#start').value=S.start;all();$('#msg').textContent='Progress loaded.'}catch(e){$('#msg').textContent='That file is not a valid progress file.'}};
+$('#imp').addEventListener('change',e=>{const f=e.target.files[0];if(f)f.text().then(load);e.target.value=''});
+$('#load').addEventListener('click',()=>load($('#iotext').value));
+addEventListener('hashchange',route);
+
+$('#notes').innerHTML=DATA.notes.map(n=>'<p>'+n+'</p>').join('');
+$('#start').value=S.start;note();
+all();
+}
+</script>
+</body>
+</html>
