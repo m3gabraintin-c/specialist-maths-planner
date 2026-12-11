@@ -6,6 +6,9 @@ code for every CAS-active question and worked example).
 
 **Live site:** https://m3gabraintin-c.github.io/specialist-maths-planner/
 
+The companion **Methods 3&4** planner is a separate site:
+https://m3gabraintin-c.github.io/methods-maths-planner/ (the Methods button at the top of the page).
+
 ## Your progress stays on your device
 
 Your start date and the "Done" / "Got wrong / redo" ticks are saved in your own

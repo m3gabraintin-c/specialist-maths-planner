@@ -78,6 +78,9 @@ body.dayview header,body.dayview footer{display:none}body.dayview .page{margin-t
 .parts li::before{content:counter(p,lower-alpha);position:absolute;left:4px;font-weight:700;color:var(--blue)}
 .opts li::before{content:counter(p,upper-alpha)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.subj{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.subj a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:10px;border:1.5px solid var(--blue);background:var(--paper);color:var(--blue);font-weight:600;text-decoration:none}
+.subj a[aria-current=page]{background:var(--blue);color:var(--paper)}
 .chk{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);cursor:pointer;font-weight:600}
 .chk input{width:20px;height:20px;accent-color:var(--ok)}
 .chk.wr input{accent-color:var(--red)}
@@ -99,6 +102,7 @@ footer{margin:30px 0 10px}
 </head>
 <body>
 <div class="wrap">
+<nav class="subj" aria-label="Subject"><a href="https://m3gabraintin-c.github.io/methods-maths-planner/">Methods</a><a href="index.html" aria-current="page">Specialist</a></nav>
 <header>
  <h1>Specialist Maths Units 1&amp;2 in 63 days</h1>
  <div class="ctl">
