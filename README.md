@@ -4,7 +4,7 @@ A self-study planner for VCE Specialist Mathematics Units 1 and 2: 63 days of
 summaries, worked examples and questions with step-by-step solutions (Mathematica
 code for every CAS-active question and worked example).
 
-**Live site:** https://YOUR-USERNAME.github.io/specialist-maths-planner/
+**Live site:** https://m3gabraintin-c.github.io/specialist-maths-planner/
 
 ## Your progress stays on your device
 
